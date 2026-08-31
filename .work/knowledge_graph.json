@@ -1,0 +1,72 @@
+{
+  "project": "sklearn-study",
+  "language": ".py",
+  "mode": "code",
+  "depth": "入门到高级",
+  "toolchain": "Python 3.13 + scikit-learn 1.7.2 + numpy 2.3 + matplotlib 3.10（Agg 存 png）；单文件 `python3 文件.py`。固定随机种子(random_state=42)。示例用小规模合成数据/内置数据集(iris/digits)保证快速可跑。",
+  "note": "sklearn 速查入门到高级，主线：API 设计哲学 → 数据表示与预处理 → 模型训练评估 → 监督学习算法 → Pipeline → 模型选择调参 → 无监督 → 特征选择 → 高级技巧 → 持久化自定义。假设已掌握 ml-study(算法原理)+numpy。重点是 sklearn API 用法速查(fit/predict/transform 统一接口)，算法原理在 ml-study。不含：算法数学推导(在 ml-study)、深度学习。",
+  "revision": "经审查修订：ch07/ch08 对调(Pipeline 先于调参讲授，修依赖方向)；补 API 族——predict_proba/decision_function/get_params(ch01)、PowerTransformer/QuantileTransformer/FunctionTransformer/IterativeImputer(ch02)、Dummy 基线+多分类 average 参数+cross_val_predict/ch11 校准(ch03)、朴素贝叶斯(ch04)、Voting/Stacking 集成(ch06)、聚类评估指标+层次聚类 linkage+TSNE/TruncatedSVD(ch09)；ch11 改名。",
+  "nodes": [
+    {"id":"ch01","slug":"01-api-design-estimator","title":"API 设计与 Estimator 体系（入门）","depends_on":[],"subtopics":[
+      {"name":"统一接口 fit/predict/transform 与 Estimator 体系 + get_params/set_params 参数机制 + predict_proba/decision_function 输出","has_code":true},
+      {"name":"数据表示(X/y 二维特征矩阵)与内置数据集(load_iris/digits)","has_code":true},
+      {"name":"train_test_split 划分与 random_state 可复现","has_code":true}
+    ]},
+    {"id":"ch02","slug":"02-preprocessing","title":"预处理与特征工程（入门→进阶）","depends_on":["ch01"],"subtopics":[
+      {"name":"标准化(StandardScaler/MinMaxScaler/RobustScaler)与归一化 + PowerTransformer/QuantileTransformer 分布变换","has_code":true},
+      {"name":"编码(OrdinalEncoder/OneHotEncoder handle_unknown/LabelEncoder) + FunctionTransformer 自定义变换","has_code":true},
+      {"name":"缺失值(SimpleImputer/KNNImputer/IterativeImputer)与多项式特征/分箱 KBinsDiscretizer","has_code":true}
+    ]},
+    {"id":"ch03","slug":"03-model-evaluation","title":"模型评估与交叉验证（进阶）","depends_on":["ch01"],"subtopics":[
+      {"name":"分类指标(accuracy/precision/recall/f1/confusion_matrix) + 多分类 average 参数(micro/macro/weighted) + Dummy 基线","has_code":true},
+      {"name":"回归指标(MSE/MAE/R²)与交叉验证 cross_val_score/cross_val_predict/cross_validate","has_code":true},
+      {"name":"ROC/AUC 与分类报告 classification_report + 概率校准 CalibratedClassifierCV 概念","has_code":true}
+    ]},
+    {"id":"ch04","slug":"04-linear-models-naivebayes","title":"线性模型与朴素贝叶斯（进阶）","depends_on":["ch02"],"subtopics":[
+      {"name":"LinearRegression 与 Ridge/Lasso 正则化","has_code":true},
+      {"name":"LogisticRegression 与多分类策略 + 朴素贝叶斯(GaussianNB/MultinomialNB/BernoulliNB)","has_code":true},
+      {"name":"SGDClassifier/SGDRegressor 增量学习","has_code":true}
+    ]},
+    {"id":"ch05","slug":"05-svm-neighbors","title":"SVM 与近邻（进阶）","depends_on":["ch02"],"subtopics":[
+      {"name":"SVC/SVR 与核函数(linear/rbf/poly)及调参","has_code":true},
+      {"name":"KNeighborsClassifier/Regressor 与 n_neighbors 影响","has_code":true},
+      {"name":"SVM 核函数可视化决策边界","has_code":true}
+    ]},
+    {"id":"ch06","slug":"06-trees-ensembles","title":"决策树与集成学习（进阶→高级）","depends_on":["ch03"],"subtopics":[
+      {"name":"DecisionTreeClassifier 与树可视化/特征重要性","has_code":true},
+      {"name":"RandomForest/Bagging 与 oob 评估 + Voting/Stacking 模型组合","has_code":true},
+      {"name":"GradientBoosting/HistGradientBoosting 与 AdaBoost","has_code":true}
+    ]},
+    {"id":"ch07","slug":"07-pipeline-column-transformer","title":"Pipeline 与 ColumnTransformer（高级）","depends_on":["ch02","ch06"],"subtopics":[
+      {"name":"Pipeline 串联预处理+模型与 fit/predict 流程","has_code":true},
+      {"name":"ColumnTransformer 异构列分别处理(数值/类别)","has_code":true},
+      {"name":"FeatureUnion 与 make_pipeline/make_column_transformer","has_code":true}
+    ]},
+    {"id":"ch08","slug":"08-model-selection-tuning","title":"模型选择与超参调优（高级）","depends_on":["ch03","ch06","ch07"],"subtopics":[
+      {"name":"GridSearchCV/RandomizedSearchCV 网格与随机搜索 + Pipeline 内调参(param_name 前缀)","has_code":true},
+      {"name":"验证曲线 validation_curve 与学习曲线 learning_curve","has_code":true},
+      {"name":"scorers 多指标与 HalvingGridSearchCV 概念","has_code":true}
+    ]},
+    {"id":"ch09","slug":"09-unsupervised","title":"无监督学习（高级）","depends_on":["ch02"],"subtopics":[
+      {"name":"KMeans 聚类与肘部法/inertia + 聚类评估(silhouette_score/adjusted_rand_score)","has_code":true},
+      {"name":"PCA 降维与 explained_variance_ratio + TruncatedSVD/TSNE 可视化","has_code":true},
+      {"name":"层次聚类 AgglomerativeClustering(linkage) 与 DBSCAN/异常检测","has_code":true}
+    ]},
+    {"id":"ch10","slug":"10-feature-selection","title":"特征选择（高级）","depends_on":["ch06"],"subtopics":[
+      {"name":"方差阈值/单变量选择(SelectKBest/f_classif)","has_code":true},
+      {"name":"模型选择(SelectFromModel)与递归特征消除 RFE","has_code":true},
+      {"name":"嵌入式选择与 pipeline 集成","has_code":true}
+    ]},
+    {"id":"ch11","slug":"11-imbalance-calibration-multioutput","title":"类别不平衡·概率校准·多输出（高级·深水区）","depends_on":["ch03","ch06"],"subtopics":[
+      {"name":"类别不平衡处理(class_weight/采样 SMOTE 概念/RandomUnderSampler)","has_code":true},
+      {"name":"概率校准(calibrate_probability/CalibratedClassifierCV) + TransformedTargetRegressor 目标变换","has_code":true},
+      {"name":"多标签/多输出分类(MultiOutputClassifier)","has_code":true}
+    ]},
+    {"id":"ch12","slug":"12-persistence-custom","title":"模型持久化与自定义（高级·深水区）","depends_on":["ch07"],"subtopics":[
+      {"name":"joblib 模型保存加载与版本兼容性","has_code":true},
+      {"name":"自定义 Transformer(BaseEstimator/TransformerMixin)","has_code":true},
+      {"name":"set_output 输出容器(pandas 输出)与 set_config 全局配置","has_code":true}
+    ]}
+  ],
+  "order": ["ch01","ch02","ch03","ch04","ch05","ch06","ch07","ch08","ch09","ch10","ch11","ch12"]
+}
